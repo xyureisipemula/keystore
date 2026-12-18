@@ -121,8 +121,8 @@ const CFG={
   plans:[
     {id:"d7",n:"Key 7 Hari",p:2000,days:7},
     {id:"d30",n:"Key 1 Bulan",p:5000,days:30,hot:1},
-    {id:"y1",n:"Key 1 Tahun",p:10000,days:365},
-    {id:"life",n:"Key Lifetime",p:20000,days:0}
+    {id:"y1",n:"Key 1 Tahun",p:10000,days:365,disc:1},
+    {id:"life",n:"Key Lifetime",p:15000,days:0,disc:1}
   ],
   tiers:[{c:100,pct:5},{c:250,pct:10},{c:500,pct:20}]
 };
@@ -162,12 +162,12 @@ function redeem(i){
 }
 function buy(id){
   const p=CFG.plans.find(x=>x.id===id);
-  const best=S.vouchers.reduce((a,v)=>!a||v.pct>a.pct?v:a,null);
+  const best=p.disc?S.vouchers.reduce((a,v)=>!a||v.pct>a.pct?v:a,null):null;
   const vs=S.vouchers.map(v=>`<option value="${v.id}" ${v===best?"selected":""}>Diskon ${v.pct}%</option>`).join("");
   openM(`<h3 style="font-size:22px">Beli ${p.n}</h3>
   <p class="mu sm" style="margin:6px 0 14px">Harga ${rp(p.p)}. Bayar lewat Discord, admin akan membuat dan mengirim key.</p>
   <label>Username Discord kamu</label><input id="dc" placeholder="contoh: yuzen#0001">
-  <label>Voucher diskon</label><select id="vc"><option value="">Tanpa voucher</option>${vs}</select>
+  ${p.disc?`<label>Voucher diskon</label><select id="vc"><option value="">Tanpa voucher</option>${vs}</select>`:`<p class="mu sm" style="margin-bottom:12px">Diskon voucher hanya berlaku untuk paket Rp10.000 dan Rp15.000.</p><select id="vc" hidden><option value=""></option></select>`}
   <p id="tot" style="font-weight:800;font-size:24px;margin-bottom:14px">${rp(Math.round(p.p*(1-(best?best.pct:0)/100)))}</p>
   <div class="row"><button class="btn w" onclick="order('${p.id}')">Buat pesanan</button><button class="btn" onclick="closeM()">Batal</button></div>`);
   $("#vc").onchange=()=>{const v=S.vouchers.find(x=>x.id===$("#vc").value);$("#tot").textContent=rp(Math.round(p.p*(1-(v?v.pct:0)/100)))};
@@ -178,8 +178,9 @@ function order(id){
   try{const f=JSON.parse(localStorage.getItem(KEY)||"{}");if(f.vouchers)S.vouchers=f.vouchers;if(f.used)S.used=f.used}catch(e){} // sinkron data terbaru (anti pakai ulang dari tab lain)
   S.used=S.used||[];
   const vi=S.vouchers.findIndex(x=>x.id===$("#vc").value),v=S.vouchers[vi];
+  if($("#vc").value&&!p.disc)return toast("Voucher hanya untuk paket Rp10.000 dan Rp15.000");
   if($("#vc").value&&(!v||S.used.includes(v.id)))return toast("Voucher sudah terpakai");
-  const fin=Math.round(p.p*(1-(v?v.pct:0)/100));
+  const fin=Math.round(p.p*(1-(p.disc&&v?v.pct:0)/100));
   const code="XYU-"+Math.random().toString(36).slice(2,7).toUpperCase();
   if(v){S.vouchers.splice(vi,1);S.used.push(v.id)} // hangus, tidak bisa dipakai lagi
   const o={code,plan:p.n,fin,date:today(),dc,status:"pending",key:""};
@@ -201,7 +202,7 @@ function copyKey(c){const o=S.orders.find(x=>x.code===c);if(!o)return;try{naviga
 // ====== VIEWS ======
 const bar=()=>`<div class="bar"><a class="logo" href="#home"><span class="mk">X</span>${CFG.brand}</a><button class="chip" onclick="go('dashboard')">${S.coins} koin</button></div>`;
 const foot=()=>`<footer><span>© ${new Date().getFullYear()} ${CFG.brand}</span><a href="${CFG.discord}" target="_blank" rel="noopener">Discord support</a></footer>`;
-function planCards(){return `<div class="grid">${CFG.plans.map(p=>`<div class="glass pad plan ${p.hot?"hot":""}">${p.hot?`<span class="chip">Paling dipilih</span>`:""}<h3>${p.n}</h3><div class="pr">${rp(p.p)}</div><div class="mu sm">${pd(p)}</div><ul><li>Key dikirim admin lewat Discord</li><li>Bisa pakai voucher diskon</li></ul><button class="btn ${p.hot?"w":""}" onclick="buy('${p.id}')">Beli sekarang</button></div>`).join("")}</div>`}
+function planCards(){return `<div class="grid">${CFG.plans.map(p=>`<div class="glass pad plan ${p.hot?"hot":""}">${p.hot?`<span class="chip">Paling dipilih</span>`:""}<h3>${p.n}</h3><div class="pr">${rp(p.p)}</div><div class="mu sm">${pd(p)}</div><ul><li>Key dikirim admin lewat Discord</li>${p.disc?"<li>Bisa pakai voucher diskon</li>":"<li>Harga normal (tanpa diskon voucher)</li>"}</ul><button class="btn ${p.hot?"w":""}" onclick="buy('${p.id}')">Beli sekarang</button></div>`).join("")}</div>`}
 function home(){
   const min=Math.min(...CFG.plans.map(p=>p.p));
   const F=[["✓","Key dari admin","Setelah bayar, admin membuat key dan mengirimnya langsung ke kamu."],["◎","Bayar lewat Discord","Tanpa checkout rumit. Kirim pesanan, bayar, selesai."],["★","Check-in harian","Absen tiap hari dan kumpulkan koin, bonus di hari ke-7."],["%","Koin jadi diskon","Tukar koin dengan voucher diskon untuk pembelian key."]];
@@ -236,7 +237,7 @@ function dash(){
   return bar()+`<div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><h1 style="font-size:clamp(30px,6vw,44px)">Dashboard</h1><button class="btn w" onclick="go('keystore')">KeyStore</button></div>
   <div class="grid"><div class="glass pad stat"><span class="mu sm">Koin</span><b>${S.coins}</b></div><div class="glass pad stat"><span class="mu sm">Check-in minggu ini</span><b>${wkDone()}/7</b></div><div class="glass pad stat"><span class="mu sm">Voucher aktif</span><b>${S.vouchers.length}</b></div></div>
   <h2 style="margin-top:36px">Cek-in harian</h2><div style="margin-top:14px">${weekCard()}</div>
-  <h2 style="margin-top:36px">Tukar koin jadi diskon</h2>
+  <h2 style="margin-top:36px">Tukar koin jadi diskon</h2><p class="mu sm" style="margin-top:6px">Voucher hanya berlaku untuk paket Rp10.000 dan Rp15.000.</p>
   <div class="grid">${CFG.tiers.map((t,i)=>`<div class="glass pad tier"><div><b>Diskon ${t.pct}%</b><div class="mu sm">${t.c} koin</div></div><button class="btn s ${S.coins>=t.c?"w":""}" onclick="redeem(${i})">Tukar</button></div>`).join("")}</div>
   <h2 style="margin-top:36px">Voucher saya</h2><div class="glass pad" style="margin-top:14px">${S.vouchers.map(v=>`<span class="chip" style="margin-right:6px">Diskon ${v.pct}%</span>`).join("")||`<p class="mu sm">Belum ada voucher. Kumpulkan koin lewat check-in.</p>`}</div>
   <h2 style="margin-top:36px">Riwayat pesanan</h2><div class="glass pad" style="margin-top:14px">${hit}</div>`+foot();
