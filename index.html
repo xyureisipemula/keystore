@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KEY STORE XYUREI OFFC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--tx:#f5f5f6;--mu:#909097;--ln:#2c2c31;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+body{background:#050506;color:var(--tx);font:15px/1.55 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0px) 0 110px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 420px at 50% -80px,#26262b,transparent),linear-gradient(#ffffff0b 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,#ffffff0b 1px,transparent 1px) 0 0/46px 46px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%),linear-gradient(180deg,#202024,#0e0e10);border:1px solid #2e2e33;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.55)}
+.pad{padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;background:linear-gradient(180deg,#2b2b30,#151517);border:1px solid #3a3a40;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.btn.w{background:linear-gradient(180deg,#fff,#c8c8cd);color:#0a0a0a;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(255,255,255,.13)}
+.btn.s{padding:8px 16px;font-size:14px}
+.btn{transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.14)}
+.btn:active{transform:scale(.97)}
+input:focus,select:focus,textarea:focus{border-color:#fff;outline:0}
+.btn[disabled]{opacity:.45;cursor:default}
+h1{font-size:clamp(36px,10vw,76px);line-height:1;letter-spacing:-.03em;font-weight:800;background:linear-gradient(180deg,#fff 35%,#7b7b83);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.025em;margin:64px 0 8px}
+h3{font-size:17px;font-weight:800}
+.mu{color:var(--mu)}.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:999px;background:#17171a;border:1px solid var(--ln);font-weight:700;font-size:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:4;margin:0 -18px;padding:14px 18px;background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.mk{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#b9b9bf);color:#000;font-weight:800}
+.hero{padding:44px 0 10px}
+.hero p{max-width:50ch;margin:18px 0 26px;color:#b9b9c0;font-size:17px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--mu);font-size:14px}
+.facts span::before{content:"✓ ";color:#fff}
+.frame{margin-top:44px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 40px 90px rgba(255,255,255,.07)}
+.fh{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.fh s{width:10px;height:10px;border-radius:50%;background:#3b3b41}
+.fh span{margin-left:8px;color:var(--mu);font-size:13px;flex:1}
+.fh button{width:30px;height:30px;border-radius:50%;background:#1a1a1d;border:1px solid var(--ln)}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(84%,520px);scroll-snap-align:center}
+.shot{aspect-ratio:16/10;border-radius:14px;background:#08080a;border:1px solid var(--ln);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.mock{padding:14px;display:grid;gap:9px}
+.mock i{display:block;height:22px;border-radius:8px;background:linear-gradient(90deg,#2d2d32,#18181b)}
+.mock i:nth-child(2n){width:76%}.mock i:nth-child(3n){width:54%}
+.cap{padding:10px 2px 0;font-weight:700;font-size:14px}
+.dots{display:flex;justify-content:center;gap:6px;padding-bottom:16px}
+.dots s{width:6px;height:6px;border-radius:50%;background:#3b3b41;transition:.2s}
+.dots s.on{width:22px;border-radius:4px;background:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:18px}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;font-weight:800;background:linear-gradient(180deg,#34343a,#17171a);border:1px solid #3a3a40;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .ic{flex:none;margin:0;border-radius:50%}
+.plan{position:relative}
+.plan .pr{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}
+.plan ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:6px;font-size:14px;color:#b9b9c0}
+.plan li::before{content:"✓ ";color:#fff}
+.plan .btn{width:100%}
+.plan.hot{border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.25),0 24px 60px rgba(255,255,255,.09)}
+.plan .chip{position:absolute;top:14px;right:14px;background:#fff;color:#000;border:0}
+.kr{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.kr:last-child{border:0}
+details{border-bottom:1px solid var(--ln);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mu)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--mu)}
+.cta{text-align:center;padding:40px 20px;margin-top:56px}
+.cta h2{margin:0 0 8px}
+footer{margin-top:56px;padding:26px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:6px;z-index:5;border-radius:999px;max-width:calc(100% - 20px)}
+.nav button{padding:10px 15px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mu);white-space:nowrap}
+.nav button.on{background:linear-gradient(180deg,#fff,#c8c8cd);color:#0a0a0a}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}
+.ava{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;background:radial-gradient(circle at 30% 25%,#4b4b51,#111);border:3px solid #3b3b41}
+.ver{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-size:13px;font-weight:800;vertical-align:middle}
+.ring{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff var(--p),#2b2b30 0)}
+.ring span{width:68px;height:68px;border-radius:50%;background:#101012;display:grid;place-items:center;font-size:20px;font-weight:800;text-align:center;line-height:1.1}
+.ring small{display:block;font-size:10px;color:var(--mu);font-weight:600}
+.wk{display:flex;justify-content:space-between;margin-top:14px}
+.wk div{text-align:center;font-size:12px;color:var(--mu)}
+.wk em{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;border:2px solid #3b3b41;background:#0b0b0d;font-style:normal;color:#000;font-weight:800}
+.wk .d em{background:#fff;border-color:#fff}.wk .t em{border-color:#fff}
+.menu button{display:flex;justify-content:space-between;width:100%;padding:16px 4px;border-bottom:1px solid var(--ln);font-weight:600;text-align:left}
+.menu button:last-child{border:0}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ord{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.ord:last-child{border:0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal.on{display:flex}
+#modal .glass{width:min(440px,100%);max-height:88vh;overflow:auto;padding:22px}
+input,select,textarea{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:14px;border:1px solid var(--ln);background:#09090b;color:var(--tx);font:inherit}
+label{font-size:13px;color:var(--mu);font-weight:600}
+textarea{min-height:120px;resize:none}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);padding:10px 18px;border-radius:999px;background:#fff;color:#000;font-weight:700;z-index:12;transition:.3s}
+#toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="nav glass" id="nav"></nav>
+<div id="modal"><div class="glass" id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+// ====== CONFIG: ubah di sini ======
+const CFG={
+  brand:"XYUREI OFFC",
+  adminName:"wolfy25726", adminId:"1436019173112287361",
+  discord:"https://discord.com/users/1436019173112287361", // chat langsung ke admin (bukan link server)
+  checkinCoin:10, firstCoin:100, weekBonus:50, checkinExp:20,
+  // img: isi URL / path / data URI foto preview script
+  imgBase:"https://raw.githubusercontent.com/xyureisipemula/keystore/main/", // gambar diambil dari root repo GitHub
+  slides:[{t:"Preview 1",img:"1.jpg"},{t:"Preview 2",img:"2.jpg"},{t:"Preview 3",img:"3.jpg"},{t:"Preview 4",img:"4.jpg"},{t:"Preview 5",img:"5.jpg"},{t:"Preview 6",img:"6.jpg"},{t:"Preview 7",img:"7.jpg"},{t:"Preview 8",img:"8.jpg"},{t:"Preview 9",img:"9.jpg"},{t:"Preview 10",img:"10.jpg"}],
+  plans:[
+    {id:"d7",n:"Key 7 Hari",p:2000,days:7},
+    {id:"d30",n:"Key 1 Bulan",p:5000,days:30,hot:1},
+    {id:"y1",n:"Key 1 Tahun",p:10000,days:365},
+    {id:"life",n:"Key Lifetime",p:20000,days:0}
+  ],
+  tiers:[{c:100,pct:5},{c:250,pct:10},{c:500,pct:20}]
+};
+// ====== STATE ======
+const KEY="xyu_keystore_v1";
+let S={name:"Pengguna Baru",uid:String(Math.floor(1e7+Math.random()*9e7)),coins:0,exp:0,checks:[],vouchers:[],orders:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const go=h=>{location.hash=h};
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ds(new Date());
+const lvl=()=>1+Math.floor(S.exp/150);
+const pd=p=>p.days?"≈ "+rp(Math.round(p.p/p.days))+" per hari":"Sekali bayar, tanpa batas waktu";
+function week(){const n=new Date(),o=(n.getDay()+6)%7;return[...Array(7)].map((_,i)=>{const d=new Date(n);d.setDate(n.getDate()-o+i);return ds(d)})}
+const wkDone=()=>week().filter(d=>S.checks.includes(d)).length;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+function openM(h){$("#mbox").innerHTML=h;$("#modal").classList.add("on")}
+function closeM(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+// ====== ACTIONS ======
+function checkin(){
+  const t=today();
+  if(S.checks.includes(t))return toast("Kamu sudah check-in hari ini");
+  S.checks.push(t);S.checks=S.checks.slice(-60);
+  let g=CFG.checkinCoin;S.exp+=CFG.checkinExp;
+  if(!S.first){g=CFG.firstCoin;S.first=1;toast("Check-in pertama! +"+g+" koin")}
+  else if(wkDone()===7){g+=CFG.weekBonus;toast("Check-in 7/7! +"+g+" koin")}else toast("Check-in berhasil, +"+g+" koin");
+  S.coins+=g;save();render();
+}
+function redeem(i){
+  const t=CFG.tiers[i];
+  if(S.coins<t.c)return toast("Koin belum cukup");
+  S.coins-=t.c;S.vouchers.push({id:Date.now().toString(36),pct:t.pct});save();render();toast("Voucher diskon "+t.pct+"% didapat");
+}
+function buy(id){
+  const p=CFG.plans.find(x=>x.id===id);
+  const best=S.vouchers.reduce((a,v)=>!a||v.pct>a.pct?v:a,null);
+  const vs=S.vouchers.map(v=>`<option value="${v.id}" ${v===best?"selected":""}>Diskon ${v.pct}%</option>`).join("");
+  openM(`<h3 style="font-size:22px">Beli ${p.n}</h3>
+  <p class="mu sm" style="margin:6px 0 14px">Harga ${rp(p.p)}. Bayar lewat Discord, admin akan membuat dan mengirim key.</p>
+  <label>Username Discord kamu</label><input id="dc" placeholder="contoh: yuzen#0001">
+  <label>Voucher diskon</label><select id="vc"><option value="">Tanpa voucher</option>${vs}</select>
+  <p id="tot" style="font-weight:800;font-size:24px;margin-bottom:14px">${rp(Math.round(p.p*(1-(best?best.pct:0)/100)))}</p>
+  <div class="row"><button class="btn w" onclick="order('${p.id}')">Buat pesanan</button><button class="btn" onclick="closeM()">Batal</button></div>`);
+  $("#vc").onchange=()=>{const v=S.vouchers.find(x=>x.id===$("#vc").value);$("#tot").textContent=rp(Math.round(p.p*(1-(v?v.pct:0)/100)))};
+}
+function order(id){
+  const p=CFG.plans.find(x=>x.id===id),dc=$("#dc").value.trim();
+  if(!dc)return toast("Isi username Discord dulu");
+  try{const f=JSON.parse(localStorage.getItem(KEY)||"{}");if(f.vouchers)S.vouchers=f.vouchers;if(f.used)S.used=f.used}catch(e){} // sinkron data terbaru (anti pakai ulang dari tab lain)
+  S.used=S.used||[];
+  const vi=S.vouchers.findIndex(x=>x.id===$("#vc").value),v=S.vouchers[vi];
+  if($("#vc").value&&(!v||S.used.includes(v.id)))return toast("Voucher sudah terpakai");
+  const fin=Math.round(p.p*(1-(v?v.pct:0)/100));
+  const code="XYU-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  if(v){S.vouchers.splice(vi,1);S.used.push(v.id)} // hangus, tidak bisa dipakai lagi
+  const o={code,plan:p.n,fin,date:today(),dc,status:"pending",key:""};
+  S.orders.unshift(o);S.exp+=30;save();
+  const msg=`Halo admin, saya mau beli key.\nKode order: ${code}\nPaket: ${p.n}\nTotal: ${rp(fin)}\nDiscord: ${dc}`;
+  openM(`<h3 style="font-size:22px">Pesanan dibuat</h3><p class="mu sm" style="margin:6px 0 12px">Salin pesan ini, kirim ke admin Discord <b>${CFG.adminName}</b> (ID ${CFG.adminId}), lalu bayar sesuai arahan admin.</p>
+  <textarea id="msg" readonly>${esc(msg)}</textarea>
+  <div class="row"><button class="btn w" onclick="cp()">Salin pesan</button><a class="btn" href="${CFG.discord}" target="_blank" rel="noopener">Chat admin</a></div>`);
+  render();
+}
+function cp(){const t=$("#msg");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Pesan disalin"),()=>{document.execCommand("copy");toast("Pesan disalin")})}catch(e){try{document.execCommand("copy");toast("Pesan disalin")}catch(_){toast("Tekan lama untuk menyalin")}}}
+function editP(){
+  openM(`<h3 style="font-size:22px;margin-bottom:12px">Edit profil</h3><label>Nama tampilan</label><input id="nm" maxlength="24" value="${esc(S.name)}">
+  <div class="row"><button class="btn w" onclick="S.name=($('#nm').value.trim()||S.name);save();closeM();render()">Simpan</button><button class="btn" onclick="closeM()">Batal</button></div>`);
+}
+function copyUid(){try{navigator.clipboard.writeText(S.uid).then(()=>toast("UID disalin"),()=>toast("UID: "+S.uid))}catch(e){toast("UID: "+S.uid)}}
+function slide(d){const c=$("#car");c.scrollBy({left:d*c.clientWidth*.7,behavior:"smooth"})}
+function copyKey(c){const o=S.orders.find(x=>x.code===c);if(!o)return;try{navigator.clipboard.writeText(o.key).then(()=>toast("Key disalin"),()=>toast(o.key))}catch(e){toast(o.key)}}
+// ====== VIEWS ======
+const bar=()=>`<div class="bar"><a class="logo" href="#home"><span class="mk">X</span>${CFG.brand}</a><button class="chip" onclick="go('dashboard')">${S.coins} koin</button></div>`;
+const foot=()=>`<footer><span>© ${new Date().getFullYear()} ${CFG.brand}</span><a href="${CFG.discord}" target="_blank" rel="noopener">Discord support</a></footer>`;
+function planCards(){return `<div class="grid">${CFG.plans.map(p=>`<div class="glass pad plan ${p.hot?"hot":""}">${p.hot?`<span class="chip">Paling dipilih</span>`:""}<h3>${p.n}</h3><div class="pr">${rp(p.p)}</div><div class="mu sm">${pd(p)}</div><ul><li>Key dikirim admin lewat Discord</li><li>Bisa pakai voucher diskon</li></ul><button class="btn ${p.hot?"w":""}" onclick="buy('${p.id}')">Beli sekarang</button></div>`).join("")}</div>`}
+function home(){
+  const min=Math.min(...CFG.plans.map(p=>p.p));
+  const F=[["✓","Key dari admin","Setelah bayar, admin membuat key dan mengirimnya langsung ke kamu."],["◎","Bayar lewat Discord","Tanpa checkout rumit. Kirim pesanan, bayar, selesai."],["★","Check-in harian","Absen tiap hari dan kumpulkan koin, bonus di hari ke-7."],["%","Koin jadi diskon","Tukar koin dengan voucher diskon untuk pembelian key."]];
+  return bar()+`<section class="hero"><h1>KEY STORE<br>XYUREI OFFC</h1>
+  <p>Key Script Xyurei Offc, dikirim langsung oleh admin. Pilih paket, selesaikan pembayaran lewat Discord, dan key langsung kamu terima. Check-in tiap hari untuk koin, lalu tukar jadi diskon.</p>
+  <div class="row"><button class="btn w" onclick="go('dashboard')">Buka Dashboard</button><a class="btn" href="${CFG.discord}" target="_blank" rel="noopener">Chat admin</a></div>
+  <div class="facts"><span>Mulai dari ${rp(min)}</span><span>Bayar via Discord</span><span>Diskon dari koin</span></div></section>
+  <div class="glass frame"><div class="fh"><s></s><s></s><s></s><span>Preview script</span><button onclick="slide(-1)" aria-label="Sebelumnya">‹</button><button onclick="slide(1)" aria-label="Berikutnya">›</button></div>
+  <div class="car" id="car">${CFG.slides.map(s=>`<div class="slide"><div class="shot">${s.img?`<img src="${/^(https?:|data:|\/)/.test(s.img)?s.img:CFG.imgBase+s.img}" alt="${esc(s.t)}" loading="lazy" onerror="this.outerHTML='<div class=mock><i></i><i></i><i></i><i></i><i></i><i></i></div>'">`:`<div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i></div>`}</div></div>`).join("")}</div>
+  <div class="dots" id="dots">${CFG.slides.map((_,i)=>`<s class="${i?"":"on"}"></s>`).join("")}</div></div>
+  <h2>Kenapa beli di sini</h2><div class="grid">${F.map(f=>`<div class="glass pad"><div class="ic">${f[0]}</div><h3>${f[1]}</h3><p class="mu sm" style="margin-top:6px">${f[2]}</p></div>`).join("")}</div>
+  <h2>Cara beli</h2><div class="grid">${["Pilih paket di KeyStore, isi username Discord.","Kirim pesan pesanan ke admin dan bayar.","Terima key dari admin dan pakai di script."].map((t,i)=>`<div class="glass pad step"><div class="ic">${i+1}</div><p>${t}</p></div>`).join("")}</div>
+  <h2>Pertanyaan umum</h2>
+  <details><summary>Kapan key saya dikirim?</summary><p>Setelah admin mengonfirmasi pembayaranmu di Discord, key dibuat dan dikirim langsung.</p></details>
+  <details><summary>Apakah koin tersimpan di akun?</summary><p>Koin, voucher, dan riwayat tersimpan di browser perangkat ini.</p></details>
+  <details><summary>Bisa pakai lebih dari satu voucher?</summary><p>Satu voucher untuk satu pesanan.</p></details>
+  <div class="glass cta"><h2>Siap beli key?</h2><p class="mu" style="margin-bottom:18px">Paket mulai dari ${rp(min)}.</p><button class="btn w" onclick="go('dashboard')">Buka Dashboard</button></div>`+foot();
+}
+function store(){
+  return bar()+`<section class="hero" style="padding-top:20px"><h1 style="font-size:clamp(34px,7vw,52px)">KeyStore</h1><p style="margin-bottom:6px">Pilih paket key. Punya voucher? Pilih saat checkout. Koin kamu: <b>${S.coins}</b>, voucher aktif: <b>${S.vouchers.length}</b>.</p></section>`+planCards()+
+  `<div class="glass pad row" style="margin-top:18px;justify-content:space-between;align-items:center"><span class="mu sm">Butuh koin untuk diskon? Check-in harian di dashboard.</span><button class="btn s" onclick="go('dashboard')">Ke dashboard</button></div>`+foot();
+}
+function weekCard(){
+  const w=week(),n=wkDone(),t=today(),L=["S","S","R","K","J","S","M"],done=S.checks.includes(t);
+  return `<div class="glass pad"><div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center"><div class="ring" style="--p:${n/7*360}deg"><span>${n}/7</span></div>
+  <div><div class="mu sm">Event mingguan</div><h3 style="font-size:20px">Cek-in harian</h3><div class="mu sm">${done?"Sudah check-in hari ini":"+"+(S.first?CFG.checkinCoin:CFG.firstCoin)+" koin hari ini"}, bonus +${CFG.weekBonus} di 7/7</div></div></div>
+  <div class="wk">${w.map((d,i)=>`<div class="${S.checks.includes(d)?"d":""} ${d===t?"t":""}"><em>${S.checks.includes(d)?"✓":""}</em>${L[i]}</div>`).join("")}</div>
+  <button class="btn w" style="width:100%;margin-top:16px" onclick="checkin()" ${done?"disabled":""}>${done?"Sudah check-in":"Check-in sekarang"}</button></div>`;
+}
+function dash(){
+  const hit=S.orders.map(o=>`<div class="ord" style="flex-wrap:wrap"><div><b>${o.plan}</b><div class="mu sm">${o.code} · ${o.date}</div></div><div style="text-align:right"><b>${rp(o.fin)}</b><div class="sm" style="font-weight:700">${o.status==="paid"?"✓ Pembayaran berhasil":""}</div></div>${o.status==="paid"?`<div class="key"><span>${esc(o.key)}</span><button class="btn s" onclick="copyKey('${o.code}')">Salin</button></div>`:""}</div>`).join("")||`<p class="mu sm">Belum ada pesanan. Buka KeyStore untuk membeli key.</p>`;
+  return bar()+`<div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><h1 style="font-size:clamp(30px,6vw,44px)">Dashboard</h1><button class="btn w" onclick="go('keystore')">KeyStore</button></div>
+  <div class="grid"><div class="glass pad stat"><span class="mu sm">Koin</span><b>${S.coins}</b></div><div class="glass pad stat"><span class="mu sm">Check-in minggu ini</span><b>${wkDone()}/7</b></div><div class="glass pad stat"><span class="mu sm">Voucher aktif</span><b>${S.vouchers.length}</b></div></div>
+  <h2 style="margin-top:36px">Cek-in harian</h2><div style="margin-top:14px">${weekCard()}</div>
+  <h2 style="margin-top:36px">Tukar koin jadi diskon</h2>
+  <div class="grid">${CFG.tiers.map((t,i)=>`<div class="glass pad tier"><div><b>Diskon ${t.pct}%</b><div class="mu sm">${t.c} koin</div></div><button class="btn s ${S.coins>=t.c?"w":""}" onclick="redeem(${i})">Tukar</button></div>`).join("")}</div>
+  <h2 style="margin-top:36px">Voucher saya</h2><div class="glass pad" style="margin-top:14px">${S.vouchers.map(v=>`<span class="chip" style="margin-right:6px">Diskon ${v.pct}%</span>`).join("")||`<p class="mu sm">Belum ada voucher. Kumpulkan koin lewat check-in.</p>`}</div>
+  <h2 style="margin-top:36px">Riwayat pesanan</h2><div class="glass pad" style="margin-top:14px">${hit}</div>`+foot();
+}
+function prof(){
+  return bar()+`<h1 style="font-size:clamp(30px,6vw,44px)">Profil saya</h1>
+  <div class="row" style="gap:18px;align-items:center;flex-wrap:nowrap;margin:18px 0">
+  <div class="ava">${esc(S.name.charAt(0).toUpperCase())}</div>
+  <div><div style="font-size:24px;font-weight:800">${esc(S.name)} <span class="ver">✓</span></div>
+  <button class="chip" style="margin-top:8px" onclick="copyUid()">UID ${S.uid} ⧉</button></div></div>
+  <div class="row"><button class="btn" onclick="editP()">Edit profil</button><button class="btn w" onclick="go('keystore')">KeyStore</button></div>
+  <div class="glass pad" style="margin-top:18px"><div class="row" style="justify-content:space-between"><span class="mu">Koin kamu</span><span class="chip">${S.coins} koin</span></div></div>
+  <div style="margin-top:14px">${weekCard()}</div>
+  <div class="glass pad menu" style="margin-top:14px">
+  <button onclick="go('dashboard')">Riwayat pesanan <span class="mu">›</span></button>
+  <button onclick="window.open('${CFG.discord}','_blank')">Discord (support) <span class="mu">›</span></button></div>`+foot();
+}
+// ====== ROUTER ======
+const R={home:["Beranda",home],keystore:["KeyStore",store],dashboard:["Dashboard",dash],profile:["Profil",prof]};
+function render(){
+  const k=R[location.hash.slice(1)]?location.hash.slice(1):"home";
+  $("#app").innerHTML=R[k][1]();
+  $("#nav").innerHTML=["home","dashboard","profile"].map(x=>`<button class="${x===k?"on":""}" onclick="go('${x}')">${R[x][0]}</button>`).join("");
+  const c=$("#car");
+  if(c)c.addEventListener("scroll",()=>{const i=Math.round(c.scrollLeft/(c.scrollWidth/CFG.slides.length));document.querySelectorAll("#dots s").forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true});
+}
+addEventListener("hashchange",()=>{closeM();render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
